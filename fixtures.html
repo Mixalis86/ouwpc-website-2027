@@ -33,22 +33,6 @@
 
   .fixture-row { transition: opacity 0.2s; }
   .fixture-row.is-hidden { display: none; }
-
-  .show-more-wrap { text-align: center; margin-top: 1.2rem; }
-  .show-more-btn {
-    font-family: var(--font-display);
-    font-size: 0.82rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 0.65rem 1.4rem;
-    border: 2px solid var(--oxford-blue);
-    border-radius: var(--radius);
-    background: none;
-    color: var(--oxford-blue);
-    cursor: pointer;
-    transition: background 0.18s, color 0.18s;
-  }
-  .show-more-btn:hover { background: var(--oxford-blue); color: var(--white); }
 </style>
 </head>
 <body>
@@ -103,19 +87,16 @@
             <tr><th>Date</th><th>Squad</th><th>Opponent</th></tr>
           </thead>
           <tbody>
-            <!-- Only fixtures not yet played remain -->
-            <tr class="fixture-row" data-squad="M1"><td>21/10</td><td>M1</td><td>Bristol</td></tr>
-            <tr class="fixture-row" data-squad="W1"><td>21/10</td><td>W1</td><td>Bath</td></tr>
-            <tr class="fixture-row" data-squad="M1"><td>28/10</td><td>M1</td><td>Exeter</td></tr>
-            <tr class="fixture-row" data-squad="W1"><td>28/10</td><td>W1</td><td>Birmingham</td></tr>
-            <tr class="fixture-row" data-squad="M1"><td>04/11</td><td>M1</td><td>Bath</td></tr>
-            <tr class="fixture-row" data-squad="W1"><td>07/11</td><td>W1</td><td>Bristol</td></tr>
+            <tr class="fixture-row" data-squad="M2"><td>20/01</td><td>M2</td><td>UEA</td></tr>
+            <tr class="fixture-row" data-squad="M1"><td>23/01</td><td>M1</td><td>Cardiff Met</td></tr>
+            <tr class="fixture-row" data-squad="M1"><td>27/01</td><td>M1</td><td>Bath</td></tr>
+            <tr class="fixture-row" data-squad="W1"><td>27/01</td><td>W1</td><td>Birmingham</td></tr>
+            <tr class="fixture-row" data-squad="M2"><td>27/01</td><td>M2</td><td>Leicester</td></tr>
+            <tr class="fixture-row" data-squad="M1"><td>31/01</td><td>M1</td><td>Cardiff Met</td></tr>
+            <tr class="fixture-row" data-squad="W1"><td>03/02</td><td>W1</td><td>Cardiff</td></tr>
+            <tr class="fixture-row" data-squad="M2"><td>17/02</td><td>M2</td><td>Oxford Brookes</td></tr>
           </tbody>
         </table>
-      </div>
-
-      <div class="show-more-wrap">
-        <button class="show-more-btn" id="show-more-btn">Show all fixtures</button>
       </div>
     </div>
   </section>
@@ -203,41 +184,15 @@
 
 <script src="js/main.js"></script>
 <script>
-  // Show more / show less
-  const extraRows = document.querySelectorAll('.fixture-row.extra');
-  const btn = document.getElementById('show-more-btn');
-  let expanded = false;
-
-  extraRows.forEach(r => r.classList.add('is-hidden'));
-
-  btn.addEventListener('click', () => {
-    expanded = !expanded;
-    extraRows.forEach(r => {
-      r.classList.toggle('is-hidden', !expanded);
-    });
-    btn.textContent = expanded ? 'Show fewer fixtures' : 'Show all fixtures';
-    applyFilter(document.querySelector('.filter-btn.is-active').dataset.filter);
-  });
-
-  function applyFilter(squad) {
-    document.querySelectorAll('.fixture-row').forEach(row => {
-      const matchesFilter = squad === 'all' || row.dataset.squad === squad;
-      const isExtra = row.classList.contains('extra');
-      if (!matchesFilter) {
-        row.classList.add('is-hidden');
-      } else if (isExtra && !expanded) {
-        row.classList.add('is-hidden');
-      } else {
-        row.classList.remove('is-hidden');
-      }
-    });
-  }
-
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('is-active'));
       btn.classList.add('is-active');
-      applyFilter(btn.dataset.filter);
+      const squad = btn.dataset.filter;
+      document.querySelectorAll('.fixture-row').forEach(row => {
+        const match = squad === 'all' || row.dataset.squad === squad;
+        row.classList.toggle('is-hidden', !match);
+      });
     });
   });
 </script>
