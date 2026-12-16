@@ -103,25 +103,13 @@
             <tr><th>Date</th><th>Squad</th><th>Opponent</th></tr>
           </thead>
           <tbody>
-            <!-- shown by default (first 6) -->
+            <!-- Only fixtures not yet played remain -->
             <tr class="fixture-row" data-squad="M1"><td>21/10</td><td>M1</td><td>Bristol</td></tr>
             <tr class="fixture-row" data-squad="W1"><td>21/10</td><td>W1</td><td>Bath</td></tr>
             <tr class="fixture-row" data-squad="M1"><td>28/10</td><td>M1</td><td>Exeter</td></tr>
             <tr class="fixture-row" data-squad="W1"><td>28/10</td><td>W1</td><td>Birmingham</td></tr>
             <tr class="fixture-row" data-squad="M1"><td>04/11</td><td>M1</td><td>Bath</td></tr>
             <tr class="fixture-row" data-squad="W1"><td>07/11</td><td>W1</td><td>Bristol</td></tr>
-            <!-- hidden initially -->
-            <tr class="fixture-row extra" data-squad="M2"><td>07/11</td><td>M2</td><td>Leicester</td></tr>
-            <tr class="fixture-row extra" data-squad="W1"><td>11/11</td><td>W1</td><td>Cardiff</td></tr>
-            <tr class="fixture-row extra" data-squad="M1"><td>18/11</td><td>M1</td><td>Cardiff</td></tr>
-            <tr class="fixture-row extra" data-squad="W1"><td>18/11</td><td>W1</td><td>Exeter</td></tr>
-            <tr class="fixture-row extra" data-squad="M2"><td>18/11</td><td>M2</td><td>Oxford Brookes</td></tr>
-            <tr class="fixture-row extra" data-squad="W1"><td>21/11</td><td>W1</td><td>Cardiff</td></tr>
-            <tr class="fixture-row extra" data-squad="W1"><td>25/11</td><td>W1</td><td>Bath</td></tr>
-            <tr class="fixture-row extra" data-squad="M1"><td>28/11</td><td>M1</td><td>Bristol</td></tr>
-            <tr class="fixture-row extra" data-squad="W1"><td>28/11</td><td>W1</td><td>Bristol</td></tr>
-            <tr class="fixture-row extra" data-squad="M2"><td>28/11</td><td>M2</td><td>Cambridge 2s</td></tr>
-            <tr class="fixture-row extra" data-squad="M1"><td>02/12</td><td>M1</td><td>Exeter</td></tr>
           </tbody>
         </table>
       </div>
@@ -140,14 +128,30 @@
         <table class="data-table">
           <thead><tr><th>Date</th><th>Squad</th><th>Opponent</th><th>Score</th><th>Result</th></tr></thead>
           <tbody>
+            <!-- Newest at top → oldest at bottom -->
+            <tr><td>02/12</td><td>M1</td><td>Exeter</td><td>16 : 16</td><td><span class="tag tag-draw">Draw</span></td></tr>
+            <tr><td>28/11</td><td>M1</td><td>Bristol</td><td>16 : 11</td><td><span class="tag tag-win">Win</span></td></tr>
+            <tr><td>28/11</td><td>W1</td><td>Birmingham</td><td>24 : 3</td><td><span class="tag tag-win">Win</span></td></tr>
+            <tr><td>28/11</td><td>W1</td><td>Bristol</td><td>17 : 13</td><td><span class="tag tag-win">Win</span></td></tr>
+            <tr><td>28/11</td><td>M2</td><td>Cambridge 2s</td><td>13 : 14</td><td><span class="tag tag-loss">Loss</span></td></tr>
+            <tr><td>25/11</td><td>W1</td><td>Bath</td><td>13 : 16</td><td><span class="tag tag-loss">Loss</span></td></tr>
+            <tr><td>18/11</td><td>M1</td><td>Cardiff</td><td>10 : 12</td><td><span class="tag tag-loss">Loss</span></td></tr>
+            <tr><td>18/11</td><td>W1</td><td>Exeter</td><td>23 : 11</td><td><span class="tag tag-win">Win</span></td></tr>
+            <tr><td>18/11</td><td>M2</td><td>Oxford Brookes</td><td>5 : 23</td><td><span class="tag tag-loss">Loss</span></td></tr>
+            <tr><td>11/11</td><td>W1</td><td>Cardiff</td><td>9 : 22</td><td><span class="tag tag-loss">Loss</span></td></tr>
+            <tr><td>07/11</td><td>W1</td><td>Bristol</td><td>10 : 3</td><td><span class="tag tag-win">Win</span></td></tr>
+            <tr><td>07/11</td><td>M2</td><td>Leicester</td><td>28 : 19</td><td><span class="tag tag-win">Win</span></td></tr>
+            <tr><td>04/11</td><td>M1</td><td>Bath</td><td>13 : 11</td><td><span class="tag tag-win">Win</span></td></tr>
+            <tr><td>28/10</td><td>M1</td><td>Exeter</td><td>14 : 21</td><td><span class="tag tag-loss">Loss</span></td></tr>
+            <tr><td>21/10</td><td>M1</td><td>Bristol</td><td>8 : 14</td><td><span class="tag tag-loss">Loss</span></td></tr>
+            <tr><td>21/10</td><td>W1</td><td>Bath</td><td>20 : 18</td><td><span class="tag tag-win">Win</span></td></tr>
+            <tr><td>17/10</td><td>W1</td><td>Exeter</td><td>25 : 0</td><td><span class="tag tag-win">Win</span></td></tr>
+            <tr><td>17/10</td><td>M2</td><td>UEA</td><td>12 : 23</td><td><span class="tag tag-loss">Loss</span></td></tr>
+            <tr><td>14/10</td><td>M1</td><td>Cardiff</td><td>12 : 18</td><td><span class="tag tag-loss">Loss</span></td></tr>
             <tr><td>28/02</td><td>W1</td><td>Cambridge</td><td>12 : 3</td><td><span class="tag tag-win">Win</span></td></tr>
             <tr><td>28/02</td><td>M1</td><td>Cambridge</td><td>16 : 15 (5-4 pen.)</td><td><span class="tag tag-win">Win</span></td></tr>
             <tr><td>28/02</td><td>W2</td><td>Cambridge</td><td>6 : 7</td><td><span class="tag tag-loss">Loss</span></td></tr>
             <tr><td>28/02</td><td>M2</td><td>Cambridge</td><td>3 : 15</td><td><span class="tag tag-loss">Loss</span></td></tr>
-            <tr><td>–</td><td>M1</td><td>Cardiff</td><td>12 : 18</td><td><span class="tag tag-loss">Loss</span></td></tr>
-            <tr><td>–</td><td>W1</td><td>Exeter</td><td>25 : 0</td><td><span class="tag tag-win">Win</span></td></tr>
-            <tr><td>–</td><td>M2</td><td>UEA</td><td>11 : 23</td><td><span class="tag tag-loss">Loss</span></td></tr>
-            <tr><td>21/10</td><td>W1</td><td>Bath</td><td>20 : 18</td><td><span class="tag tag-win">Win</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -204,7 +208,6 @@
   const btn = document.getElementById('show-more-btn');
   let expanded = false;
 
-  // Hide extras initially
   extraRows.forEach(r => r.classList.add('is-hidden'));
 
   btn.addEventListener('click', () => {
@@ -213,11 +216,9 @@
       r.classList.toggle('is-hidden', !expanded);
     });
     btn.textContent = expanded ? 'Show fewer fixtures' : 'Show all fixtures';
-    // Re-apply any active filter
     applyFilter(document.querySelector('.filter-btn.is-active').dataset.filter);
   });
 
-  // Filter by squad
   function applyFilter(squad) {
     document.querySelectorAll('.fixture-row').forEach(row => {
       const matchesFilter = squad === 'all' || row.dataset.squad === squad;
